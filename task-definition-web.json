@@ -1,15 +1,14 @@
 {
-  "family": "the-swagger-web",
+  "family": "swagger-taskdefinition",
   "networkMode": "awsvpc",
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "256",
   "memory": "512",
-  "executionRoleArn": "arn:aws:iam::559050236729:role/ecsTaskExecutionRole",
-  "taskRoleArn": "arn:aws:iam::559050236729:role/ecsTaskRole",
+  "executionRoleArn": "arn:aws:iam::754677790296:role/service-role/ecsTaskExecutionRole",
   "containerDefinitions": [
     {
-      "name": "the-swagger-web",
-      "image": "559050236729.dkr.ecr.us-east-1.amazonaws.com/the-swagger-web:latest",
+      "name": "Main",
+      "image": "754677790296.dkr.ecr.ap-southeast-2.amazonaws.com/swagger-repo:latest",
       "essential": true,
       "portMappings": [
         {
@@ -23,14 +22,14 @@
         { "name": "HOSTNAME", "value": "0.0.0.0" },
         {
           "name": "NEXT_PUBLIC_API_URL",
-          "value": "http://YOUR_ALB_DNS/api/v1"
+          "value": "http://swagger-elb-326033155.ap-southeast-2.elb.amazonaws.com/api/v1"
         }
       ],
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
-          "awslogs-group": "/ecs/the-swagger-web",
-          "awslogs-region": "us-east-1",
+          "awslogs-group": "/ecs/swagger-taskdefinition",
+          "awslogs-region": "ap-southeast-2",
           "awslogs-stream-prefix": "ecs"
         }
       },
