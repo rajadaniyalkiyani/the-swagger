@@ -11,9 +11,9 @@ on:
 env:
   AWS_REGION: ap-southeast-2
   ECR_REPOSITORY: swagger-repo
-  ECS_CLUSTER: the-swagger-cluster
-  ECS_SERVICE: the-swagger-web-service
-  CONTAINER_NAME: the-swagger-web
+  ECS_CLUSTER: Swagger-cluster
+  ECS_SERVICE: swagger-taskdefinition-service-w7d7qi73
+  CONTAINER_NAME: Main
 jobs:
   deploy:
     name: Build & Deploy Swagger Web
